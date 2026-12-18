@@ -1,0 +1,9 @@
+packages:
+  - 'packages/*'
+  - 'apps/*'
+  - 'tests/*'
+
+# 本机沙箱禁止子进程 spawn，esbuild 的 postinstall 无法执行（EPERM）。
+# 实测：跳过生命周期脚本后安装与 vite/tsc 均正常（esbuild 平台二进制由 optionalDependencies 提供）。
+# 在有完整权限的 CI 上可改回 onlyBuiltDependencies: [esbuild]。见 BUILD-NOTES §环境。
+onlyBuiltDependencies: []

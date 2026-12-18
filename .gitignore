@@ -1,0 +1,22 @@
+# 依赖与构建产物
+node_modules/
+dist/
+*.tsbuildinfo
+.pnpm-store/
+coverage/
+.vite/
+
+# 测试/工具暂存输出
+*.out
+*.err
+*.log
+
+# 二进制：打包产物与样例表（按 MrNiu 决定不入库）
+PoleCalc-Local.zip
+xlsx/
+
+# 系统噪声
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.tmp

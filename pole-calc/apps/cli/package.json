@@ -1,0 +1,20 @@
+{
+  "name": "@pole/cli",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "运维/开发宿主 — fixture 生成、批量回归（与服务端同一内核）",
+  "bin": { "pole": "./dist/index.js" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --dir src",
+    "gen:fixtures": "node --experimental-strip-types src/gen-fixtures.ts"
+  },
+  "dependencies": {
+    "@pole/core": "workspace:*",
+    "@pole/contract": "workspace:*",
+    "@pole/fixtures": "workspace:*"
+  },
+  "devDependencies": { "typescript": "^5.9.3", "vitest": "^5.1.2", "@types/node": "^24.0.0" }
+}

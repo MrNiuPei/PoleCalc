@@ -1,0 +1,5 @@
+{"at":"2026-12-14T09:14:33.245Z","actor":"selftest","action":"snapshot.create","target":"v1-5bcaa6"}
+{"at":"2026-12-14T09:14:33.247Z","actor":"selftest","action":"snapshot.publish","target":"v1-5bcaa6","afterHash":"5bcaa6a399eaa2d0c63accfea85dceba6e20f4e4486c0ddc7ffeeb21ed0c1cb9"}
+{"at":"2026-12-14T09:14:33.248Z","actor":"selftest","action":"case.create","target":"case:1"}
+{"at":"2026-12-14T09:14:33.248Z","actor":"selftest","action":"pole.import","target":"case:1"}
+{"at":"2026-12-14T09:14:33.249Z","actor":"selftest","action":"pole.import-skip-dup","target":"case:1"}

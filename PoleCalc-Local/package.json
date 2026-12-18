@@ -1,0 +1,1 @@
+{ "name": "polecalc-local", "version": "1.0.0", "type": "module", "private": true, "engines": { "node": ">=22.5 <25" } }

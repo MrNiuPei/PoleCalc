@@ -1,0 +1,468 @@
+[
+ {
+  "id": "legacyA15",
+  "name": "A类15m综合杆（legacy 三段单臂，Tier0-A 等价）",
+  "note": "几何/材料取自 dump A类15m 实读值；设备为合成装载；不作 excelParity 断言（架构 A-7）。键名 v1.2 起全中文语义键",
+  "input": {
+   "meta": {
+    "name": "A类15m综合杆",
+    "region": "海南海口高新区"
+   },
+   "environment": {
+    "w0": 0.75,
+    "roughness": "B",
+    "gammaG": 1.3,
+    "gammaQ": 1.5,
+    "kaBasis": "高耸结构"
+   },
+   "members": [
+    {
+     "key": "基座",
+     "kind": "vsegment",
+     "role": "基座",
+     "parentKey": null,
+     "elevBottom": 0,
+     "elevTop": 2,
+     "shape": "十二边形",
+     "material": "Q355",
+     "dTopMm": 380,
+     "dBottomMm": 380,
+     "tMm": 10,
+     "muS": 1.1,
+     "angleApply": true,
+     "angleDeg": 15
+    },
+    {
+     "key": "主杆",
+     "kind": "vsegment",
+     "role": "主杆",
+     "parentKey": "基座",
+     "elevBottom": 2,
+     "elevTop": 7,
+     "shape": "八边形",
+     "material": "Q355",
+     "dTopMm": 300,
+     "dBottomMm": 300,
+     "tMm": 15,
+     "muS": 1.2
+    },
+    {
+     "key": "副杆",
+     "kind": "vsegment",
+     "role": "副杆",
+     "parentKey": "主杆",
+     "elevBottom": 7,
+     "elevTop": 15,
+     "shape": "四边形",
+     "material": "Q235",
+     "dTopMm": 160,
+     "dBottomMm": 160,
+     "tMm": 6,
+     "muS": 1.6
+    },
+    {
+     "key": "横臂",
+     "kind": "arm",
+     "armType": "横臂",
+     "parentKey": "副杆",
+     "attachElev": 15,
+     "azimuthDeg": 0,
+     "lengthMm": 8000,
+     "shape": "四边形",
+     "material": "Q235",
+     "dTopMm": 160,
+     "dBottomMm": 160,
+     "tMm": 6,
+     "muS": 1.3
+    }
+   ],
+   "devices": [
+    {
+     "key": "投光灯",
+     "hostMemberKey": "横臂",
+     "stationElev": 15,
+     "area": 0.55,
+     "shape": "不规则截面",
+     "muS": 1.3,
+     "weightKN": 0.6,
+     "offsetM": 7.8
+    },
+    {
+     "key": "信号灯",
+     "hostMemberKey": "横臂",
+     "stationElev": 15,
+     "area": 0.35,
+     "shape": "不规则截面",
+     "muS": 1.3,
+     "weightKN": 0.4,
+     "offsetM": 5.6
+    },
+    {
+     "key": "摄像机",
+     "hostMemberKey": "副杆",
+     "stationElev": 15,
+     "area": 0.2,
+     "shape": "不规则截面",
+     "muS": 1.3,
+     "weightKN": 0.25,
+     "offsetM": 0.3
+    }
+   ],
+   "connections": [
+    {
+     "key": "臂连接",
+     "memberKey": "横臂",
+     "part": "arm",
+     "boltMode": "arm",
+     "sectionKey": "横臂@root",
+     "n": 6,
+     "diaMm": 20,
+     "X": [
+      0.16,
+      0.11,
+      0,
+      0,
+      0.16
+     ],
+     "flange": {
+      "tRealMm": 14,
+      "L": 240,
+      "l": 80,
+      "betaDeg": 30,
+      "eta": 0.0355
+     }
+    },
+    {
+     "key": "基座连接",
+     "memberKey": "基座",
+     "part": "base",
+     "boltMode": "base",
+     "sectionKey": "基座@bottom",
+     "n": 12,
+     "diaMm": 30,
+     "X": [
+      0.33,
+      0.29,
+      0.25,
+      0.21,
+      0.17,
+      0.13,
+      0.09
+     ],
+     "flange": {
+      "tRealMm": 16,
+      "L": 560,
+      "l": 160,
+      "betaDeg": 45,
+      "eta": 0.0273
+     }
+    }
+   ],
+   "ground": {
+    "B": 2.5,
+    "L": 2.5,
+    "depth": 1.5,
+    "fak": 110,
+    "etaB": 0,
+    "etaD": 1,
+    "gammaBelow": 8,
+    "gammaAbove": 16,
+    "baseHeightM": 0.5
+   },
+   "policy": {}
+  }
+ },
+ {
+  "id": "dualArm11",
+  "name": "11m 照明灯臂+小挑臂综合杆（Tier0-B generic）",
+  "note": "两类臂同杆演示：臂键=照明灯臂/小挑臂",
+  "input": {
+   "meta": {
+    "name": "11m双臂",
+    "region": ""
+   },
+   "environment": {
+    "w0": 0.75,
+    "roughness": "B",
+    "gammaG": 1.3,
+    "gammaQ": 1.5,
+    "kaBasis": "高耸结构"
+   },
+   "members": [
+    {
+     "key": "基座",
+     "kind": "vsegment",
+     "role": "基座",
+     "parentKey": null,
+     "elevBottom": 0,
+     "elevTop": 1.5,
+     "shape": "十二边形",
+     "material": "Q355",
+     "dTopMm": 340,
+     "dBottomMm": 340,
+     "tMm": 10,
+     "muS": 1.1,
+     "angleApply": true,
+     "angleDeg": 15
+    },
+    {
+     "key": "主杆",
+     "kind": "vsegment",
+     "role": "主杆",
+     "parentKey": "基座",
+     "elevBottom": 1.5,
+     "elevTop": 6,
+     "shape": "八边形",
+     "material": "Q355",
+     "dTopMm": 280,
+     "dBottomMm": 280,
+     "tMm": 14,
+     "muS": 1.2
+    },
+    {
+     "key": "副杆",
+     "kind": "vsegment",
+     "role": "副杆",
+     "parentKey": "主杆",
+     "elevBottom": 6,
+     "elevTop": 11,
+     "shape": "六边形",
+     "material": "Q355",
+     "dTopMm": 180,
+     "dBottomMm": 180,
+     "tMm": 8,
+     "muS": 1.2
+    },
+    {
+     "key": "照明灯臂",
+     "kind": "arm",
+     "armType": "照明灯臂",
+     "parentKey": "副杆",
+     "attachElev": 10.8,
+     "azimuthDeg": 0,
+     "lengthMm": 3000,
+     "shape": "四边形",
+     "material": "Q235",
+     "dTopMm": 120,
+     "dBottomMm": 120,
+     "tMm": 5,
+     "muS": 1.3
+    },
+    {
+     "key": "小挑臂",
+     "kind": "arm",
+     "armType": "小挑臂",
+     "parentKey": "副杆",
+     "attachElev": 10.2,
+     "azimuthDeg": 180,
+     "lengthMm": 2200,
+     "shape": "四边形",
+     "material": "Q235",
+     "dTopMm": 120,
+     "dBottomMm": 120,
+     "tMm": 5,
+     "muS": 1.3
+    }
+   ],
+   "devices": [
+    {
+     "key": "路灯1",
+     "hostMemberKey": "照明灯臂",
+     "stationElev": 10.8,
+     "area": 0.4,
+     "muS": 1.3,
+     "weightKN": 0.5,
+     "offsetM": 2.9
+    },
+    {
+     "key": "球机",
+     "hostMemberKey": "照明灯臂",
+     "stationElev": 10.8,
+     "area": 0.25,
+     "muS": 1.3,
+     "weightKN": 0.3,
+     "offsetM": 1.8
+    },
+    {
+     "key": "信号灯",
+     "hostMemberKey": "小挑臂",
+     "stationElev": 10.2,
+     "area": 0.6,
+     "muS": 1.3,
+     "weightKN": 0.8,
+     "offsetM": 2.1
+    },
+    {
+     "key": "设备舱",
+     "hostMemberKey": "副杆",
+     "stationElev": 11,
+     "area": 0.15,
+     "muS": 1.3,
+     "weightKN": 0.2,
+     "offsetM": 0
+    }
+   ],
+   "connections": [
+    {
+     "key": "灯臂连接",
+     "memberKey": "照明灯臂",
+     "part": "arm",
+     "boltMode": "arm",
+     "sectionKey": "照明灯臂@root",
+     "n": 6,
+     "diaMm": 20,
+     "X": [
+      0.12,
+      0.08,
+      0,
+      0,
+      0.12
+     ],
+     "flange": {
+      "tRealMm": 12,
+      "L": 180,
+      "l": 60,
+      "betaDeg": 30,
+      "eta": 0.0355
+     }
+    },
+    {
+     "key": "基座连接",
+     "memberKey": "基座",
+     "part": "base",
+     "boltMode": "base",
+     "sectionKey": "基座@bottom",
+     "n": 12,
+     "diaMm": 30,
+     "X": [
+      0.3,
+      0.26,
+      0.22,
+      0.18,
+      0.14,
+      0.1,
+      0.06
+     ],
+     "flange": {
+      "tRealMm": 16,
+      "L": 520,
+      "l": 140,
+      "betaDeg": 45,
+      "eta": 0.0273
+     }
+    }
+   ],
+   "ground": {
+    "B": 2.2,
+    "L": 2.2,
+    "depth": 1.4,
+    "fak": 110,
+    "etaB": 0,
+    "etaD": 1,
+    "gammaBelow": 8,
+    "gammaAbove": 16,
+    "baseHeightM": 0.5
+   },
+   "policy": {}
+  }
+ },
+ {
+  "id": "gateBrace",
+  "name": "带撑挑臂（Tier1 检出用例，预期阻断）",
+  "note": "斜撑构成闭合传力回路 → E_TOPOLOGY_INDETERMINATE",
+  "input": {
+   "meta": {
+    "name": "门架带撑",
+    "region": ""
+   },
+   "environment": {
+    "w0": 0.75,
+    "roughness": "B",
+    "gammaG": 1.3,
+    "gammaQ": 1.5,
+    "kaBasis": "高耸结构"
+   },
+   "members": [
+    {
+     "key": "基座",
+     "kind": "vsegment",
+     "role": "基座",
+     "parentKey": null,
+     "elevBottom": 0,
+     "elevTop": 1,
+     "shape": "十二边形",
+     "material": "Q355",
+     "dTopMm": 400,
+     "dBottomMm": 400,
+     "tMm": 12,
+     "muS": 1.1
+    },
+    {
+     "key": "主杆",
+     "kind": "vsegment",
+     "role": "主杆",
+     "parentKey": "基座",
+     "elevBottom": 1,
+     "elevTop": 8,
+     "shape": "八边形",
+     "material": "Q355",
+     "dTopMm": 320,
+     "dBottomMm": 320,
+     "tMm": 14,
+     "muS": 1.2
+    },
+    {
+     "key": "横臂",
+     "kind": "arm",
+     "armType": "横臂",
+     "parentKey": "主杆",
+     "attachElev": 8,
+     "azimuthDeg": 0,
+     "lengthMm": 4000,
+     "shape": "四边形",
+     "material": "Q235",
+     "dTopMm": 140,
+     "dBottomMm": 140,
+     "tMm": 6,
+     "muS": 1.3
+    },
+    {
+     "key": "斜撑",
+     "kind": "brace",
+     "parentKey": "主杆",
+     "toKey": "横臂",
+     "lengthMm": 2000,
+     "shape": "圆形",
+     "material": "Q235",
+     "dTopMm": 89,
+     "dBottomMm": 89,
+     "tMm": 4
+    }
+   ],
+   "devices": [
+    {
+     "key": "指示牌",
+     "hostMemberKey": "横臂",
+     "stationElev": 8,
+     "area": 0.5,
+     "muS": 1.3,
+     "weightKN": 0.6,
+     "offsetM": 3.9
+    }
+   ],
+   "connections": [],
+   "ground": {
+    "B": 2.5,
+    "L": 2.5,
+    "depth": 1.5,
+    "fak": 110,
+    "etaB": 0,
+    "etaD": 1,
+    "gammaBelow": 8,
+    "gammaAbove": 16,
+    "baseHeightM": 0.5
+   },
+   "policy": {}
+  }
+ }
+]

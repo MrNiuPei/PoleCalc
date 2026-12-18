@@ -1,0 +1,33 @@
+{
+  "name": "pole-calc",
+  "private": true,
+  "version": "0.0.0",
+  "description": "综合杆钢结构强度计算软件 — v2.2 架构骨架（服务端权威计算 + 主数据 + 瘦前端）",
+  "type": "module",
+  "engines": {
+    "node": ">=24.17.0 <25",
+    "pnpm": ">=9"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "deps:graph": "dependency-cruiser --config .dependency-cruiser.cjs --output-type err apps packages",
+    "redline:deps": "node scripts/redline-deps.mjs",
+    "redline:dist": "node scripts/redline-dist.mjs",
+    "redline": "node scripts/redline.mjs",
+    "fixtures:gen": "pnpm --filter @pole/cli gen:fixtures",
+    "server:dev": "pnpm --filter @pole/server dev"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.0.0",
+    "dependency-cruiser": "^18.9.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}

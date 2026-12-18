@@ -1,0 +1,16 @@
+{
+  "name": "@pole/contract",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "前后端共享契约 — zod schema（仅本地域检查：必填/单位/范围）、DTO 类型、角色披露分级类型。不含任何公式实现与规范数表",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --dir src"
+  },
+  "dependencies": { "zod": "^4.6.7" },
+  "devDependencies": { "typescript": "^5.9.3", "vitest": "^5.1.2" }
+}

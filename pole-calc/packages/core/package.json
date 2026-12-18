@@ -1,0 +1,21 @@
+{
+  "name": "@pole/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "L0 计算内核 — 零 npm 依赖、无 IO、无副作用的纯函数包（唯一宿主：服务端进程）",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --dir src",
+    "verify:purity": "node ../../scripts/verify-core-purity.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "@types/node": "^24.0.0"
+  }
+}

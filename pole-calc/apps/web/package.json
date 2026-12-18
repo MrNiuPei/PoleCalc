@@ -1,0 +1,31 @@
+{
+  "name": "@pole/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "L2 瘦前端 — 五步向导 / 结果卡 / 对比（禁止出现公式与数表；禁止依赖 @pole/core）",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --dir src",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "@pole/contract": "workspace:*",
+    "@hookform/resolvers": "^7.0.16",
+    "antd": "^5.29.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.93.0",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2"
+  }
+}

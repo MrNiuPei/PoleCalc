@@ -1,0 +1,53 @@
+{
+  "name": "polecalc-local",
+  "version": "1.0.0",
+  "schemaVersion": "polecalc-1.0",
+  "engines": {
+    "node": ">=22.5 <25"
+  },
+  "mode": "P-Local",
+  "modules": {
+    "core": {
+      "deps": []
+    },
+    "app": {
+      "deps": [
+        "core"
+      ]
+    },
+    "tables": {
+      "deps": []
+    },
+    "server": {
+      "deps": [
+        "core",
+        "app",
+        "tables",
+        "adapters",
+        "data"
+      ]
+    },
+    "data": {
+      "deps": []
+    },
+    "adapters": {
+      "deps": [
+        "core",
+        "app"
+      ]
+    },
+    "cli": {
+      "deps": [
+        "core",
+        "app",
+        "tables",
+        "data",
+        "adapters",
+        "server"
+      ]
+    },
+    "web": {
+      "deps": []
+    }
+  }
+}

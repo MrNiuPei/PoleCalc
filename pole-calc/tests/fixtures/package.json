@@ -1,0 +1,18 @@
+{
+  "name": "@pole/fixtures",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "9 份原表 fixture（由 dump/ 解析生成，禁止手抄）+ 期望占位 + importReport",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./data/*": "./data/*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --dir src"
+  },
+  "dependencies": { "@pole/contract": "workspace:*" },
+  "devDependencies": { "typescript": "^5.9.3", "@types/node": "^24.0.0" }
+}

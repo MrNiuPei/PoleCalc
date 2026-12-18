@@ -1,0 +1,21 @@
+[Version]
+SourceName= PoleCalc-Local 
+Site= PoleCalc-Local 
+Contact= local 
+VERSION=2.0
+MODE=Express (No GUI), BUILD FILES
+PACKAGES=NO COMPRESSION
+InstallProgram=cmd.exe
+ShortFile=yes
+UninstallProgram=
+LaunchedProgram=
+PathForDesiredInquiryHTML=
+IncludeSelf=yes
+RebootIfNeed=No
+License= 
+WizTempFolder=No
+PackageExeName=PoleCalc-Local.exe
+PackageExeDescription=PoleCalc-Local portable
+DeployFiles=启动.bat,app,fixtures,tables,licenses,README.md,runtime
+PackageExeIconFile=
+AppLaunched=cmd /c 启动.bat

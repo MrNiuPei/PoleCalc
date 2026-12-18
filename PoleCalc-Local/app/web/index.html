@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang=zh>
+<head>
+<meta charset=utf-8>
+<meta name=viewport content='width=device-width,initial-scale=1'>
+<title>综合杆结构计算 · PoleCalc-Local</title>
+<link rel=stylesheet href=app.css>
+</head>
+<body>
+<div id=app class=hidden>
+  <aside id=side>
+    <div class=brand>PoleCalc<span>Local</span></div>
+    <div id=who></div>
+    <button id=btnNew class=primary>新建案例</button>
+    <div class=sect>案例</div>
+    <ul id=caseList></ul>
+    <div class=sect>主数据</div>
+    <button id=btnTables>数表快照</button>
+    <button id=btnShare>分享链接</button>
+    <button id=btnTpl>模板库</button>
+    <button id=btnAudit>审计</button>
+    <button id=btnTrash>回收站</button>
+    <div class=sect>实例</div>
+    <div id=fp class=fp></div>
+    <button id=btnVerify>红线自检</button>
+  </aside>
+  <main id=main>
+    <div id=banner></div>
+    <div id=wizard></div>
+    <div id=result></div>
+  </main>
+</div>
+<script type=module src=app.js></script>
+</body>
+</html>

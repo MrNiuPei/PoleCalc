@@ -1,0 +1,21 @@
+{
+  "name": "@pole/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "L1/L3 服务端 — 唯一计算宿主与唯一主数据写入口（Fastify ^5）",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --dir src",
+    "dev": "node --experimental-strip-types src/main.ts"
+  },
+  "dependencies": {
+    "@pole/core": "workspace:*",
+    "@pole/contract": "workspace:*",
+    "@pole/fixtures": "workspace:*",
+    "fastify": "^5.12.9"
+  },
+  "devDependencies": { "typescript": "^5.9.3", "vitest": "^5.1.2", "@types/node": "^24.0.0" }
+}
